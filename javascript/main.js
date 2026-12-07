@@ -1,10 +1,170 @@
-
 /*
  * QuizQuest - Main JavaScript
  * Handles navigation, quiz questions, scoring and results.
  */
 
 document.addEventListener("DOMContentLoaded", function () {
+
+    // ==========================================
+    // 0. THEME AND TEXT SIZE SETTINGS
+    // ==========================================
+
+    const themeToggle = document.getElementById("theme-toggle");
+    const decreaseText = document.getElementById("decrease-text");
+    const increaseText = document.getElementById("increase-text");
+
+    const htmlElement = document.documentElement;
+
+    const textSizes = [90, 100, 110, 120];
+
+    let savedTheme = "light";
+    let savedTextSize = 100;
+
+    // Load saved settings safely.
+    try {
+        savedTheme =
+            localStorage.getItem("quizquest-theme") || "light";
+
+        savedTextSize =
+            Number(localStorage.getItem("quizquest-text-size")) || 100;
+    } catch (error) {
+        console.warn("Browser settings could not be loaded.");
+    }
+
+    // Check that saved theme is valid.
+    if (savedTheme !== "light" && savedTheme !== "dark") {
+        savedTheme = "light";
+    }
+
+    // Check that saved text size is valid.
+    if (!textSizes.includes(savedTextSize)) {
+        savedTextSize = 100;
+    }
+
+    // Apply the selected theme.
+    function applyTheme(theme) {
+
+        htmlElement.setAttribute("data-theme", theme);
+
+        if (themeToggle) {
+
+            if (theme === "dark") {
+                themeToggle.textContent = "☀";
+
+                themeToggle.setAttribute(
+                    "aria-label",
+                    "Switch to light mode"
+                );
+
+                themeToggle.setAttribute(
+                    "title",
+                    "Switch to light mode"
+                );
+
+            } else {
+                themeToggle.textContent = "☾";
+
+                themeToggle.setAttribute(
+                    "aria-label",
+                    "Switch to dark mode"
+                );
+
+                themeToggle.setAttribute(
+                    "title",
+                    "Switch to dark mode"
+                );
+            }
+        }
+    }
+
+    // Save and apply the selected theme.
+    function saveTheme(theme) {
+
+        try {
+            localStorage.setItem("quizquest-theme", theme);
+        } catch (error) {
+            console.warn("Theme preference could not be saved.");
+        }
+
+        applyTheme(theme);
+    }
+
+    // Apply the selected text size.
+    function applyTextSize(size) {
+
+        htmlElement.style.fontSize = size + "%";
+
+        try {
+            localStorage.setItem(
+                "quizquest-text-size",
+                String(size)
+            );
+        } catch (error) {
+            console.warn("Text size preference could not be saved.");
+        }
+    }
+
+    // Apply saved preferences when the page loads.
+    applyTheme(savedTheme);
+    applyTextSize(savedTextSize);
+
+    // Switch between light and dark mode.
+    if (themeToggle) {
+
+        themeToggle.addEventListener("click", function () {
+
+            const currentTheme =
+                htmlElement.getAttribute("data-theme");
+
+            const newTheme =
+                currentTheme === "dark" ? "light" : "dark";
+
+            saveTheme(newTheme);
+        });
+    }
+
+    // Decrease text size.
+    if (decreaseText) {
+
+        decreaseText.addEventListener("click", function () {
+
+            const currentSize =
+                Number(localStorage.getItem("quizquest-text-size")) || 100;
+
+            const currentIndex =
+                textSizes.indexOf(currentSize);
+
+            if (currentIndex > 0) {
+
+                const newSize =
+                    textSizes[currentIndex - 1];
+
+                applyTextSize(newSize);
+            }
+        });
+    }
+
+    // Increase text size.
+    if (increaseText) {
+
+        increaseText.addEventListener("click", function () {
+
+            const currentSize =
+                Number(localStorage.getItem("quizquest-text-size")) || 100;
+
+            const currentIndex =
+                textSizes.indexOf(currentSize);
+
+            if (currentIndex < textSizes.length - 1) {
+
+                const newSize =
+                    textSizes[currentIndex + 1];
+
+                applyTextSize(newSize);
+            }
+        });
+    }
+
 
     // ==========================================
     // 1. MOBILE NAVIGATION
