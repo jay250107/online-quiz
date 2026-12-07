@@ -1,0 +1,116 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="View your QuizQuest results and review your answers.">
+    <title>QuizQuest | Your Results</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="javascript/main.js" defer></script>
+</head>
+<body>
+
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <header class="site-header">
+        <nav class="navbar container" aria-label="Main navigation">
+            <a href="index.html" class="logo">Quiz<span>Quest</span></a>
+
+            <button class="menu-toggle" aria-label="Open navigation menu"
+                aria-expanded="false" aria-controls="nav-links">
+                ☰
+            </button>
+
+            <ul class="nav-links" id="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="how to play.html">How to Play</a></li>
+                <li><a href="quiz.html">Start Quiz</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main id="main-content" class="container page-content">
+
+        <section class="results-heading">
+            <p class="eyebrow">CHALLENGE COMPLETED</p>
+            <h1>Your Quiz Results</h1>
+            <p>Here's how you performed. Take a look at your answers below.</p>
+        </section>
+
+        <section class="results-summary" aria-labelledby="score-heading">
+
+            <div class="score-card">
+                <h2 id="score-heading">Your Score</h2>
+
+                <p class="score-number">
+                    <span id="final-score">0</span>
+                    <span class="score-total" id="score-total">/ 10</span>
+                </p>
+
+                <p id="score-percentage" class="score-percentage">0%</p>
+
+                <p id="performance-message" class="performance-message">
+                    Keep practising!
+                </p>
+            </div>
+
+            <div class="results-statistics">
+
+                <article class="stat-card">
+                    <span class="stat-icon" aria-hidden="true">✓</span>
+                    <p>Correct answers</p>
+                    <strong id="correct-count">0</strong>
+                </article>
+
+                <article class="stat-card">
+                    <span class="stat-icon" aria-hidden="true">✕</span>
+                    <p>Incorrect answers</p>
+                    <strong id="incorrect-count">0</strong>
+                </article>
+
+                <article class="stat-card">
+                    <span class="stat-icon" aria-hidden="true">%</span>
+                    <p>Final percentage</p>
+                    <strong id="final-percentage-stat">0%</strong>
+                </article>
+
+            </div>
+
+        </section>
+
+        <section class="review-section">
+
+            <div class="section-heading">
+                <p class="eyebrow">LEARN FROM YOUR ATTEMPT</p>
+                <h2>Answer Review</h2>
+                <p>See which answers were correct and understand why.</p>
+            </div>
+
+            <div id="review-container" class="review-container" aria-live="polite">
+                <p class="loading-message">Loading your results...</p>
+            </div>
+
+        </section>
+
+        <section class="results-actions">
+
+            <button type="button" id="retake-btn" class="btn btn-primary">
+                Retake Quiz
+            </button>
+
+            <a href="index.html" class="btn btn-secondary">Back to Home</a>
+
+        </section>
+
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-content">
+            <p>&copy; 2026 QuizQuest. Educational project.</p>
+            <a href="how to play.html">Quiz instructions</a>
+        </div>
+    </footer>
+
+</body>
+</html>

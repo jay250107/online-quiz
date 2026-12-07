@@ -1,0 +1,100 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Take the interactive QuizQuest general knowledge quiz.">
+    <title>QuizQuest | Take the Quiz</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="javascript/questions.js" defer></script>
+    <script src="javascript/main.js" defer></script>
+</head>
+<body>
+
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <header class="site-header">
+        <nav class="navbar container" aria-label="Main navigation">
+            <a href="index.html" class="logo">Quiz<span>Quest</span></a>
+
+            <button class="menu-toggle" aria-label="Open navigation menu"
+                aria-expanded="false" aria-controls="nav-links">
+                ☰
+            </button>
+
+            <ul class="nav-links" id="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="how to play.html">How to Play</a></li>
+                <li><a href="quiz.html" aria-current="page">Start Quiz</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main id="main-content" class="container page-content">
+
+        <section class="quiz-intro">
+            <p class="eyebrow">THE KNOWLEDGE CHALLENGE</p>
+            <h1>General Knowledge Quiz</h1>
+            <p id="quiz-description">Your selected quiz is loading...</p>
+        </section>
+
+        <section class="quiz-container" aria-label="Quiz questions">
+
+            <div class="quiz-top">
+                <span id="question-counter">Question 1</span>
+                <span id="answered-counter">0 answered</span>
+            </div>
+
+            <div
+                class="progress-track"
+                id="progress-track"
+                role="progressbar"
+                aria-label="Quiz progress"
+                aria-valuemin="0"
+                aria-valuemax="10"
+                aria-valuenow="0"
+            >
+                <div class="progress-bar" id="progress-bar"></div>
+            </div>
+
+            <div id="question-area" aria-live="polite" aria-atomic="true">
+                <p class="loading-message">Loading your questions...</p>
+            </div>
+
+            <p id="quiz-message" class="quiz-message"
+                role="status" aria-live="polite"></p>
+
+            <div class="quiz-navigation">
+                <button type="button" id="previous-btn"
+                    class="btn btn-secondary" disabled>
+                    Previous
+                </button>
+
+                <button type="button" id="next-btn" class="btn btn-primary">
+                    Next
+                </button>
+
+                <button type="button" id="submit-btn"
+                    class="btn btn-primary" hidden>
+                    Submit Quiz
+                </button>
+            </div>
+
+        </section>
+
+        <p class="quiz-help">
+            Need help? <a href="how to play.html">Read the quiz instructions</a>.
+        </p>
+
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-content">
+            <p>&copy; 2026 QuizQuest. Educational project.</p>
+            <a href="index.html">Back to home</a>
+        </div>
+    </footer>
+
+</body>
+</html>

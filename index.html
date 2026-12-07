@@ -1,0 +1,120 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Test your knowledge with our interactive general knowledge quiz.">
+    <title>QuizQuest | Home</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="javascript/main.js" defer></script>
+</head>
+<body>
+
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <header class="site-header">
+        <nav class="navbar container" aria-label="Main navigation">
+            <a href="index.html" class="logo">Quiz<span>Quest</span></a>
+
+            <button class="menu-toggle" aria-label="Open navigation menu"
+                aria-expanded="false" aria-controls="nav-links">
+                ☰
+            </button>
+
+            <ul class="nav-links" id="nav-links">
+                <li><a href="index.html" aria-current="page">Home</a></li>
+                <li><a href="how to play.html">How to Play</a></li>
+                <li><a href="#quiz-options">Start Quiz</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main id="main-content">
+
+        <section class="hero container">
+            <div class="hero-content">
+                <p class="eyebrow">CHALLENGE YOURSELF</p>
+
+                <h1>How much do you <span>really know?</span></h1>
+
+                <p>
+                    Put your knowledge to the test with our interactive
+                    general knowledge quiz. Answer questions, learn new
+                    facts and see how well you perform.
+                </p>
+
+                <div class="hero-buttons">
+                    <a href="#quiz-options" class="btn btn-primary">Choose Your Quiz</a>
+                    <a href="how to play.html" class="btn btn-secondary">How to Play</a>
+                </div>
+            </div>
+
+            <div class="hero-card" aria-label="Quiz information">
+                <div class="quiz-icon" aria-hidden="true">?</div>
+                <h2>Ready for a challenge?</h2>
+                <p>Choose from 10, 20 or 30 questions</p>
+                <p>Multiple question types</p>
+                <p>Instant results and feedback</p>
+                <div class="hero-score">Knowledge starts here!</div>
+            </div>
+        </section>
+
+        <section class="features section container" id="quiz-options">
+            <div class="section-heading">
+                <p class="eyebrow">CHOOSE YOUR CHALLENGE</p>
+                <h2>How many questions would you like?</h2>
+                <p>Select a quiz length to get started.</p>
+            </div>
+
+            <div class="feature-grid">
+
+                <article class="feature-card">
+                    <div class="feature-icon" aria-hidden="true">⚡</div>
+                    <h3>Quick Quiz</h3>
+                    <p>10 random questions. Perfect for a quick challenge.</p>
+                    <a href="quiz.html?length=10" class="btn btn-primary">
+                        Start 10 Questions
+                    </a>
+                </article>
+
+                <article class="feature-card">
+                    <div class="feature-icon" aria-hidden="true">🧠</div>
+                    <h3>Standard Quiz</h3>
+                    <p>20 random questions. Test your general knowledge.</p>
+                    <a href="quiz.html?length=20" class="btn btn-primary">
+                        Start 20 Questions
+                    </a>
+                </article>
+
+                <article class="feature-card">
+                    <div class="feature-icon" aria-hidden="true">🏆</div>
+                    <h3>Challenge Quiz</h3>
+                    <p>30 random questions. Take on the full challenge.</p>
+                    <a href="quiz.html?length=30" class="btn btn-primary">
+                        Start 30 Questions
+                    </a>
+                </article>
+
+            </div>
+        </section>
+
+        <section class="cta-section">
+            <div class="container cta-content">
+                <h2>Think you know it all?</h2>
+                <p>Take the challenge and find out!</p>
+                <a href="#quiz-options" class="btn btn-light">Choose Your Quiz</a>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-content">
+            <p>&copy; 2026 QuizQuest. Educational project.</p>
+            <a href="how to play.html">Quiz instructions</a>
+        </div>
+    </footer>
+
+</body>
+</html>
